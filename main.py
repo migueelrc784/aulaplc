@@ -1231,6 +1231,8 @@ def cursos_paypal_webhook():
 
 
 
+# ── SITEMAP ───────────────────────────────────────────────
+@app.route("/sitemap.xml")
 def sitemap():
     pages = [
         {"url": "/cursos",            "priority": "1.0", "changefreq": "weekly"},
