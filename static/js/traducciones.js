@@ -887,8 +887,6 @@ const TIA_DICT = {
   "Ahorras": "You save",
   "· Acceso de por vida, sin mensualidades": "· Lifetime access, no monthly fees",
   "Incluye": "Includes",
-  "COMPRAR AHORA · $10 USD": "BUY NOW · $10 USD",
-  "COMPRAR AHORA · $3 USD": "BUY NOW · $3 USD",
   "Pago seguro con PayPal": "Secure payment with PayPal",
   "Activación automática": "Automatic activation",
   "El acceso se activa automáticamente tras confirmar el pago. ¿Ya pagaste y no ves la descarga? Recarga la página o escríbenos a":
@@ -952,10 +950,28 @@ const TIA_DICT = {
   "para que aprendas cómo se programa en planta": "so you learn how programming is done on the plant floor",
   "Descarga directa": "Direct download",
   "acceso inmediato después del pago": "instant access after payment",
-  "COMPRAR AHORA · $100 USD": "BUY NOW · $100 USD",
   "Ya tienes acceso a estas programaciones de forma indefinida":
     "You already have access to these programs indefinitely",
   "DESCARGAR PROGRAMACIONES": "DOWNLOAD PROGRAMS",
+
+  // ── Oferta, precios y textos nuevos de /software ──
+  "EN OFERTA": "ON SALE",
+  "El precio original estará de vuelta en cualquier momento": "The original price will be back at any moment",
+  "Oferta de lanzamiento -34%": "Launch offer -34%",
+  "VM ROCKWELL — VERSIÓN COMPLETA (2 MÁQUINAS VIRTUALES)": "VM ROCKWELL — FULL VERSION (2 VIRTUAL MACHINES)",
+  "Dos máquinas virtuales Rockwell full, una con Windows 7 y otra con Windows XP, con RSLogix 500, RSLogix 5000 y Studio 5000 instalados y listos para usar.": "Two full Rockwell virtual machines, one with Windows 7 and one with Windows XP, with RSLogix 500, RSLogix 5000 and Studio 5000 installed and ready to use.",
+  "2 máquinas virtuales Rockwell full:": "2 full Rockwell virtual machines:",
+  "una con Windows 7 y otra con Windows XP": "one with Windows 7 and one with Windows XP",
+  "Studio 5000 versión 30.00.00": "Studio 5000 version 30.00.00",
+  "usuarios ya compraron esta VM": "users have already bought this VM",
+  "usuarios ya compraron estas programaciones": "users have already bought these programs",
+  "Programaciones industriales reales de distintos procesos en RSLogix 5000 y Logix Designer, más pantallas HMI para PanelView y Monitouch (V-SFT), para estudiar, adaptar y reutilizar en tus propios proyectos.": "Real industrial programs from different processes in RSLogix 5000 and Logix Designer, plus HMI screens for PanelView and Monitouch (V-SFT), to study, adapt and reuse in your own projects.",
+  "Programaciones en RSLogix 5000 y Logix Designer": "RSLogix 5000 and Logix Designer programs",
+  "proyectos de Allen Bradley de distintos procesos (ControlLogix / CompactLogix)": "Allen Bradley projects from different processes (ControlLogix / CompactLogix)",
+  "HMI para PanelView y Monitouch": "HMI for PanelView and Monitouch",
+  "pantallas de panel, incluidas las de Monitouch hechas en V-SFT": "panel screens, including Monitouch screens made in V-SFT",
+  "COMPRAR AHORA · $9.9 USD": "BUY NOW · $9.9 USD",
+  "COMPRAR AHORA · $4.9 USD": "BUY NOW · $4.9 USD",
 }
 
 let tiaTraduciendo = false
@@ -978,6 +994,7 @@ function traducirPaginaTia() {
     // Cualquier elemento "hoja" (sin hijos de tipo elemento) con texto propio
     root.querySelectorAll("h1, h2, h3, p, span, button, strong, div, a, small, b, li").forEach(el => {
       if (el.children.length > 0) return
+      if (el.hasAttribute("data-vm-contador")) return
       if (!el.textContent || !el.textContent.trim()) return
       traducirNodoTia(el)
     })
@@ -996,6 +1013,17 @@ function traducirPaginaTia() {
       const clave = mailP.dataset.i18nEs.trim()
       first.textContent = (langActual === "en" && TIA_DICT[clave]) ? TIA_DICT[clave] + " " : mailP.dataset.i18nEs
     }
+  })
+
+  // El texto junto al contador de compradores no es un nodo hoja
+  document.querySelectorAll("[data-vm-contador]").forEach(num => {
+    const txt = num.nextSibling
+    if (!txt || txt.nodeType !== 3) return
+    const span = num.parentElement
+    if (span.dataset.i18nEs === undefined) span.dataset.i18nEs = txt.textContent
+    const clave = span.dataset.i18nEs.trim()
+    const nuevo = (langActual === "en" && TIA_DICT[clave]) ? " " + TIA_DICT[clave] : span.dataset.i18nEs
+    if (txt.textContent !== nuevo) txt.textContent = nuevo
   })
 
   tiaTraduciendo = false
