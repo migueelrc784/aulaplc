@@ -670,7 +670,7 @@ CURSOS_PREMIUM = {
     # después del pago (por defecto es /cursos/{curso_id}).
     "vm-rockwell-completa": {
         "titulo": "VM Rockwell Completa x2 — Windows 7 + Windows XP (RSLogix 500 + RSLogix 5000 + Studio 5000)",
-        "precio_usd": 39.9,    # USD (PayPal)
+        "precio_usd": 19.9,    # USD (PayPal)
         "return_path": "/software",
     },
 
