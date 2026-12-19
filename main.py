@@ -677,7 +677,7 @@ CURSOS_PREMIUM = {
     # VM Siemens TIA Portal V16 (/software): también solo PayPal en USD.
     "vm-siemens-tia-v16": {
         "titulo": "VM Siemens TIA Portal V16 + PLCSIM (VM completa)",
-        "precio_usd": 19.9,    # USD (PayPal)
+        "precio_usd": 9.9,    # USD (PayPal)
         "return_path": "/software",
     },
 
