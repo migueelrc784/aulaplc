@@ -29,6 +29,14 @@
   .oferta-banner .oferta-titulo { font-family:Orbitron; font-weight:900; font-size:30px; letter-spacing:4px; line-height:1; text-shadow:0 2px 8px rgba(0,0,0,.3); }
   .oferta-banner .oferta-sub { margin-top:6px; font-size:12px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; opacity:.95; }
   .oferta-banner + .vm-head { border-radius:0; }
+  /* Capturas de las máquinas virtuales */
+  .vm-shots { margin-top:18px; display:grid; gap:12px; }
+  .vm-shots.dos { grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); }
+  .vm-shot { margin:0; border:1px solid #1e293b; border-radius:10px; overflow:hidden; background:#0b1220; }
+  .vm-shot a { display:block; overflow:hidden; }
+  .vm-shot img { display:block; width:100%; height:auto; transition:transform .25s; }
+  .vm-shot a:hover img { transform:scale(1.04); }
+  .vm-shot figcaption { padding:8px 12px; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:#94a3b8; font-weight:600; background:#0f1a2c; border-top:1px solid #1e293b; text-align:center; }
   @media (max-width:420px) { .oferta-banner .oferta-titulo { font-size:24px; letter-spacing:3px; } }
 </style>
 <div class="courses-page vm-page">
@@ -45,6 +53,22 @@
         <span style="background:#0f1f2f; padding:6px 12px; border-radius:8px; font-size:13px; color:#00ff99;">ALLEN BRADLEY</span>
         <span style="background:#0f1f2f; padding:6px 12px; border-radius:8px; font-size:13px; color:#00d4ff;">RSLOGIX 500 / 5000 / STUDIO 5000</span>
         <span style="background:#0f1f2f; padding:6px 12px; border-radius:8px; font-size:13px; color:#ffd500;">COMPLETA</span>
+      </div>
+
+      <!-- CAPTURAS DE LAS 2 MÁQUINAS (static/img/rockwell.png y rockwellxp.png) -->
+      <div class="vm-shots dos">
+        <figure class="vm-shot">
+          <a href="{{ url_for('static', filename='img/rockwell.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('static', filename='img/rockwell.png') }}" alt="Máquina virtual Rockwell con Windows 7: RSLogix 500, RSLogix 5000 y Studio 5000" loading="lazy" onerror="this.closest('.vm-shot').style.display='none'">
+          </a>
+          <figcaption>Máquina 1 · Windows 7</figcaption>
+        </figure>
+        <figure class="vm-shot">
+          <a href="{{ url_for('static', filename='img/rockwellxp.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('static', filename='img/rockwellxp.png') }}" alt="Máquina virtual Rockwell con Windows XP: RSLogix 500, RSLogix 5000 y Studio 5000" loading="lazy" onerror="this.closest('.vm-shot').style.display='none'">
+          </a>
+          <figcaption>Máquina 2 · Windows XP</figcaption>
+        </figure>
       </div>
 
       <!-- BANNER DE COMPRA (se oculta con JS en cuanto se confirma el acceso) -->
@@ -283,6 +307,16 @@
         <span style="background:#0f1f2f; padding:6px 12px; border-radius:8px; font-size:13px; color:#ffd500;">COMPLETA</span>
       </div>
 
+      <!-- CAPTURA DE LA MÁQUINA (static/img/siemens.png) -->
+      <div class="vm-shots">
+        <figure class="vm-shot">
+          <a href="{{ url_for('static', filename='img/siemens.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('static', filename='img/siemens.png') }}" alt="Máquina virtual Siemens con TIA Portal V16, PLCSIM y Factory I/O" loading="lazy" onerror="this.closest('.vm-shot').style.display='none'">
+          </a>
+          <figcaption>Así se ve la VM por dentro</figcaption>
+        </figure>
+      </div>
+
       <!-- BANNER DE COMPRA (se oculta con JS al confirmar el acceso) -->
       <div class="oferta-banner" data-oferta>
         <div class="oferta-titulo">PRECIO DE LANZAMIENTO</div>
@@ -386,6 +420,16 @@
         <span style="background:#0f1f2f; padding:6px 12px; border-radius:8px; font-size:13px; color:#00ff99;">ALLEN BRADLEY</span>
         <span style="background:#0f1f2f; padding:6px 12px; border-radius:8px; font-size:13px; color:#00d4ff;">RSLOGIX 500</span>
         <span style="background:#0f1f2f; padding:6px 12px; border-radius:8px; font-size:13px; color:#ffd500;">GRATIS</span>
+      </div>
+
+      <!-- CAPTURA DE LA MÁQUINA (static/img/rockwellfree.png) -->
+      <div class="vm-shots">
+        <figure class="vm-shot">
+          <a href="{{ url_for('static', filename='img/rockwellfree.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('static', filename='img/rockwellfree.png') }}" alt="Máquina virtual Rockwell gratis con RSLogix 500 y herramientas de simulación" loading="lazy" onerror="this.closest('.vm-shot').style.display='none'">
+          </a>
+          <figcaption>Así se ve la VM por dentro</figcaption>
+        </figure>
       </div>
 
       <div class="vm-box">
